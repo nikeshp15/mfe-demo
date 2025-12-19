@@ -1,59 +1,58 @@
 # MfeDemo
 
+Module Federation demo - micro frontend
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.3.
 
-## Development server
+## Development
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+create workspace
 
 ```bash
-ng generate component component-name
+ng new mfe-demo --create-application=false
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+create shell
 
 ```bash
-ng generate --help
+ng generate application shell --standalone --routing
 ```
 
-## Building
-
-To build the project run:
+create dashboard
 
 ```bash
-ng build
+ng generate application dashboard --standalone --routing
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+install native-federation
 
 ```bash
-ng test
+npm install @angular-architects/native-federation
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Add shell as dynamic host
 
 ```bash
-ng e2e
+ng add @angular-architects/native-federation --project shell --type dynamic-host
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+configure `projects/shell/public/federation.manifest.json` file for remote entries
+file name can be anything
 
-## Additional Resources
+just add it in main.ts in initFederation
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+create dashboard as remote module
+
+```bash
+ng add @angular-architects/native-federation --project dashboard --type remote
+```
+
+serve using
+
+```bash
+ng serve shell
+```
+
+```bash
+ng serve dashboard
+```
